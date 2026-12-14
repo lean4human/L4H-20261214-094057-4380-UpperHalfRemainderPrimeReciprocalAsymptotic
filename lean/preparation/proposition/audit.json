@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean 自然数多出 n = 0，尾滤子也忽略包括 n = 1、2 在内的有限首项，原问的极限不受影响。",
+      "clause": "n-domain",
+      "conclusion": "目标要求比值在全体整数尾部收敛到 1，覆盖原刊渐近式所要求的所有足够大的 n。",
+      "definitions": "Filter.atTop 在自然数上由尾集生成。Lean 的自然数域和题面正整数域有相同的最终性质。",
+      "dependencies": "这里使用 Mathlib 中的自然数和 Filter.atTop。论文第 89 页按固定素数计数的结果没有提供这里的全尾量词。",
+      "hypotheses": "n 是趋向无穷的正整数。没有奇偶性、素性、密度、取子序列或分布方面的附加条件。",
+      "nonvacuity": "任一自然数阈值之后仍有无穷多个指标，例如所有足够大的奇数和偶数均在相应尾集中。",
+      "quantifiers": "两边是同一自然数指标上的序列。对任意正误差 ε，存在阈值 N，使每个 n ≥ N 都满足相应比值误差界。允许 N 随 ε 变化。",
+      "scope_and_credit": "1975 年四位作者的带星号猜想以及 Bloom 目录第 726 题均采用整数趋于无穷的范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p = 0、1 被素性排除，p > n 不进入 range。n 本身若为素数，p = n 进入范围但因余数为零被筛掉。",
+      "clause": "prime-cutoff",
+      "conclusion": "有限和对每个满足全部条件的素数累加一项。求和集合与原刊带星号求和下标和星号约定的交集一致。",
+      "definitions": "Finset.range (n + 1) 恰含自然数 0 到 n，每个元素只出现一次。p.Prime 将候选限制为自然数素数。",
+      "dependencies": "有限枚举依赖 Mathlib 的 Finset.range、Finset.filter 和 Nat.Prime。来自式（7）的整除条件没有进入该谓词。",
+      "hypotheses": "p 是自然数素数并满足 p ≤ n，所以自动有 p ≥ 2。余数门槛与素性通过同一个谓词合取。",
+      "nonvacuity": "例如 n = 5 时，p = 3 属于范围又通过余数筛选，实际贡献三分之一。目标并未预设每行求和非空。",
+      "quantifiers": "每个 n 单独遍历所有自然数 p ≤ n，随后同时筛选素性和余数。p 随 n 的求和范围变化。",
+      "scope_and_credit": "求和范围出自原刊第 90 页星号公式。固定 Formal Conjectures 源中，Mertens 变体对同一范围内的所有素数求和。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p 整除 n 时余数为零，未通过严格下界。候选素数大于零，自然数模零的约定在求和中不起作用。",
+      "clause": "euclidean-remainder",
+      "conclusion": "一旦原式存在整数商和满足区间的整数 r，该 r 必为 Lean 使用的自然数余数。反过来自然数商与余数也给出原等式。",
+      "definitions": "内层类型标注使 n % p 在自然数中计算，外层强制转换只把已求出的余数映到实数。原刊的整数商允许取自然数商。",
+      "dependencies": "对应关系使用正除数的自然数除法算法、余数唯一性和自然数到实数的保序嵌入。",
+      "hypotheses": "素性保证 p > 0。自然数除法余数具有 0 ≤ r < p，因而无需在已筛中再书写上界。",
+      "nonvacuity": "同一素数能因 n 改变而呈现两种结果，例如 n = 4 与 n = 5 对 p = 3 的余数分别为 1 与 2。",
+      "quantifiers": "对每个 n 和每个进入比较的素数 p，欧几里得分解唯一确定余数。商与余数均依赖于这一对 n、p。",
+      "scope_and_credit": "整数商和余数上界来自印本星号公式后的说明。Bloom 给出同余解释，固定 Lean 声明第 43 行说明转换顺序。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p = 2 时余数为 0 或 1，1 恰等于实数 p/2，两种均排除。对奇素数，首个允许的整数余数是 (p+1)/2。",
+      "clause": "strict-upper-half",
+      "conclusion": "Lean 选中且仅选中满足 p/2 < n mod p < p 的候选，未额外筛选任何奇素数的边界。",
+      "definitions": "下端点是实数 p 除以 2。余数仍是先求出的自然数，其实数值自动小于正素数 p。",
+      "dependencies": "严格比较使用 Mathlib 的实数序与实数除法。自然数余数严格小于正模数提供省去上端条件的依据。",
+      "hypotheses": "每个候选 p 为正素数。原问的上半区是开区间，两端都要求严格，数学上只需显式添加下界。",
+      "nonvacuity": "p = 3 时，余数 2 通过、余数 1 不通过。这个边界同时区分了开半区和取整后再放宽比较的规则。",
+      "quantifiers": "每一对 n、p 都用同一严格不等式筛选。这里没有对余数密度取平均，也没有让误差阈值随 p 选取。",
+      "scope_and_credit": "严格上下界来自原刊对星号的定义。第 84 页的二项式整除事实检查 n 的所有基 p 数位，星号筛选只取最低位。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空筛选集合的和为零，例如 n = 1。只要有入选素数，每项都严格为正，故不会由自然数除法截成零。",
+      "clause": "real-reciprocals",
+      "conclusion": "Lean 与原文都将入选素数的倒数逐项相加。给定 n 后得到一个实数值，供渐近关系比较。",
+      "definitions": "权重由显式标注的实数 1 除以素数的实数像给出。Finset.sum 的值域因而是实数。",
+      "dependencies": "用到实数除法和有限和。Mertens 的全素数倒数和可以作参照，目标中没有假设它能控制筛选后的比例。",
+      "hypotheses": "每个求和分母 p 为素数，至少为 2。求和有限，无须单独假定关于级数绝对收敛的条件。",
+      "nonvacuity": "所有 n = 3k + 2 且 k ≥ 1 都有 p = 3 的正项。单个固定素数的贡献有界，不能给出增长主项。",
+      "quantifiers": "对每个 n，每个通过筛选的素数 p 恰贡献一项实数倒数，随后在这些 p 的有限集合上求和。",
+      "scope_and_credit": "原刊第 90 页的权是每个入选素数的倒数。固定 Formal Conjectures 源第 47 至 49 行使用相同权重。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n ≥ 3 时半个双重对数为正且随 n 趋于无穷。有限首项的对数取值和个别比值偏差不能判定渐近式。",
+      "clause": "asymptotic-and-direction",
+      "conclusion": "右侧除以 2 固定原刊的首项系数。闭合 Prop 表达肯定的原猜想。证明提交针对该 Prop，否证提交针对其否定。",
+      "definitions": "双层 Real.log 是自然对数的迭代。相对于最终为正的半个双重对数，IsEquivalent 表示两序列的比值趋于 1。",
+      "dependencies": "Mathlib 的 Asymptotics.IsEquivalent 实现固定声明中的渐近等价记法。由 log log n 最终为正可将原刊半加趋零项的写法化为比值极限。",
+      "hypotheses": "原刊只用素性、整数余数和趋向无穷的整数指标。Zeraoulia 加入的倒数素数等分布假设没有进入目标。",
+      "nonvacuity": "归一化分母在尾部非零，渐近关系因而要求实际的相对误差收敛。一个固定反例不足以构成渐近否证。",
+      "quantifiers": "渐近式量化任意正误差后要求某个统一的整数阈值。否定时存在一个正误差，使任意阈值之后仍有越界的 n。",
+      "scope_and_credit": "肯定方向归于 Erdős、Graham、Ruzsa 和 Straus。Zeraoulia 在额外假设下报告更强误差项。本站解答验收以相应题仓、PR 和固定提交的必需 CI 及同运行同尝试的产物为据。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "71a063b3dd12ead678ea1d70fb6a0698f41f9b01005b03555c63219577a98760",
+  "repository": "lean4human/L4H-20261214-094057-4380-UpperHalfRemainderPrimeReciprocalAsymptotic",
+  "reviewer_operation": "site-review-ZB1fHBskeIps2Avfe9bida0_mMTyn7j1bVtlxkpsZOc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "指定的 workers/1106-025 目录未找到。沿逐题回执和原始核读登记定位原刊扫描件、上游固定源码和目录快照，分别核对各自的 SHA-256。逐页核读 1975 年印本第 83 至 92 页。第 83 页核对作者顺序、卷期及以中心二项式系数符号结尾的书名，当前书目以文字写出该系数。第 90 页式（7）后正文明确说要提出猜想，接着给出无编号星号和、主项与余数条件，提供原问的全部数学内容。第 89 页的固定素数结论、式（7）的整除素数下界及第 90 至 91 页其余整除性问题的量词或求和集合各自不同。原刊没有在后文证明该猜想。 https://mathweb.ucsd.edu/~ronspubs/75_03_prime_factors.pdf#page=8\n\nBloom 的固定目录记录将该猜想归给四位作者，给出第 726 号及同余区间读法。管理引文用 original-conjecture 指向原刊，并在该处登记四位提出者和 1975 年。number-theory 和 prime-numbers 是学科标签，research-paper 是来源标签，erdos-problems 是合集标签。唯一主要题形 conjecture 直接对应原刊措辞，登记类型 open-question 对应收录的未解目标。 https://www.erdosproblems.com/726#content\n\n固定 Formal Conjectures 提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的第 46 至 51 行是 Erdos726.erdos_726，源码许可为 Apache-2.0。源码和实现回执所引基准副本的字节一致，声明以 sorry 占位。第 53 至 62 行的 Mertens 变体没有余数筛选，主项系数为一。原问的历史归功、Bloom 的目录归功及 Formal Conjectures 的陈述归功都有各自出处。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/726.lean#L36-L62\n\n论坛第 202 条的 Summary 和 Notes 自报条件性推导。DataCite 的 Zenodo 版本 DOI 10.5281/zenodo.21882603 标明 v1.0、2026 年 8 月 11 日、Rafik Zeraoulia 和 CC BY 4.0。摘要严格筛选 p ≤ n、n mod p > p/2，在额外的倒数素数等分布假设下报告半个双重对数主项加 O(log log log n)，其中假设把平滑等分布推广到指数尺度的频率范围，且摘要明示该假设未证。该误差在假设下足以推出原问的渐近等价。Zenodo 正文获取超时，本次对外部结果的核对依据论坛存档及版本 DOI 摘要与许可。当前管理引文为普通背景引文，未赋予此前解答或本站贡献归功。 https://www.erdosproblems.com/forum/thread/726/proof-claims#proof-claim-202 https://api.datacite.org/dois/10.5281/zenodo.21882603\n\n冻结坐标和管理引文均对应站点 revision 3，管理记录的题仓路径包含相同 sourceRevision。Target.lean 的实际 SHA-256 与 targetDigest 一致，其命题正文逐字等于管理记录的 Lean 输入。双语题面和假设也与该记录逐字一致。指定 KaTeX 0.19.1 严格渲染英文题面 9 式、假设 5 式，中文题面 10 式、假设 6 式，两个主公式的 TeX 与 MathML 相同。本次是在冻结字节上进行内容准入核对。已收原件只提供文本和投稿准备证据。Lean elaboration 与本站证明或否证验收由相应题仓正式 CI 及其同一次尝试的产物确定。",
+  "source_digest": "0a328dcbdde2a364c67201ff0af9d015de8a00a2c9746669337ce98b18f34013",
+  "target_id": "proposition"
+}
