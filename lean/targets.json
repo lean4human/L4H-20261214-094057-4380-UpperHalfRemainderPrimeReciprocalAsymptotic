@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-094057-4380-UpperHalfRemainderPrimeReciprocalAsymptotic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d5e3b5dbdf21924dc183aec968a7d960165852b7a2c22a5dd88320eb8eaae9a4",
+      "source": {
+        "revision": "ba4549345527060177687ebf559c4c1a4da73daf",
+        "path": "README.md",
+        "sha256": "9b8c0c53ed604f7d3d5b7b5b0d7847ecd66625e991bfa14defee8818b07d3f5e",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham",
+          "Imre Z. Ruzsa",
+          "Ernst G. Straus"
+        ],
+        "locator": "Printed p. 90, unnumbered starred sum immediately after equation (7) and the following sentence defining the remainder.",
+        "prior_credit": "Erdős, Graham, Ruzsa and Straus stated this conjecture in their 1975 paper. Thomas F. Bloom catalogues it as Erdős Problem 726. The Formal Conjectures authors supplied the Lean statement used as the baseline for this target."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, sum the reciprocals of the primes $p\\le n$ for which the remainder of $n$ modulo $p$ lies strictly between $p/2$ and $p$. The conjecture is that this sum is asymptotic to half of $\\log\\log n$ as $n$ tends to infinity.\n\n$$\n\\sum_{\\substack{p\\le n,\\ p\\ \\mathrm{prime}\\\\ p/2 < n\\bmod p < p}} \\frac{1}{p}\\sim \\frac{1}{2}\\log\\log n\n\\qquad (n\\to\\infty).\n$$",
+          "title": "Erdős Problem 726 on prime reciprocals with remainders in the upper half",
+          "value": "Formalizing the conjecture specifies the exact remainder test and the asymptotic over all positive integers, with one half as the proposed leading coefficient."
+        },
+        "zh": {
+          "statement": "给定正整数 $n$，将所有不超过 $n$、且使 $n$ 模 $p$ 的余数严格介于 $p/2$ 和 $p$ 之间的素数 $p$ 的倒数相加。猜想当 $n$ 趋于无穷时，这个和渐近等于 $\\log\\log n$ 的一半。\n\n$$\n\\sum_{\\substack{p\\le n,\\ p\\ \\mathrm{prime}\\\\ p/2 < n\\bmod p < p}} \\frac{1}{p}\\sim \\frac{1}{2}\\log\\log n\n\\qquad (n\\to\\infty).\n$$",
+          "title": "Erdős 第 726 题：余数落在上半区的素数倒数和",
+          "value": "形式化明确了入选素数的严格余数条件，并将原文猜想固定为沿全体正整数取极限、主项系数为二分之一的渐近命题。"
+        }
+      }
+    }
+  }
 }
