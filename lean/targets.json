@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d5e3b5dbdf21924dc183aec968a7d960165852b7a2c22a5dd88320eb8eaae9a4",
-      "source": {
-        "revision": "1b2784e94f2d768368ce3f25b89f2ff27ce5c214",
-        "path": "README.md",
-        "sha256": "0a328dcbdde2a364c67201ff0af9d015de8a00a2c9746669337ce98b18f34013",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham",
-          "Imre Z. Ruzsa",
-          "Ernst G. Straus"
-        ],
-        "locator": "Printed p. 90, unnumbered starred sum immediately after equation (7) and the following sentence defining the remainder.",
-        "prior_credit": "Erdős, Graham, Ruzsa and Straus stated this conjecture in their 1975 paper. Thomas F. Bloom catalogues it as Erdős Problem 726. The Formal Conjectures authors supplied the Lean statement used as the baseline for this target."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $n$, sum the reciprocals of the primes $p\\le n$ for which the remainder of $n$ modulo $p$ lies strictly between $p/2$ and $p$. The conjecture is that this sum is asymptotic to half of $\\log\\log n$ as $n$ tends to infinity.\n\n$$\n\\sum_{\\substack{p\\le n,\\ p\\ \\mathrm{prime}\\\\ p/2 < n\\bmod p < p}} \\frac{1}{p}\\sim \\frac{1}{2}\\log\\log n\n\\qquad (n\\to\\infty).\n$$",
@@ -38,7 +23,46 @@
           "title": "Erdős 第 726 题：余数落在上半区的素数倒数和",
           "value": "形式化明确了入选素数的严格余数条件，并将原文猜想固定为沿全体正整数取极限、主项系数为二分之一的渐近命题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "p = 2 对任何 n 均不入选，p = n 为素数时因余数零排除。有限首项不影响自然数尾部的极限。",
+        "correspondence": {
+          "conclusion": "归一化后的和趋于 1，等价于原刊的半加趋零项写法。Lean 把这个肯定方向作为闭合命题。",
+          "correspondence": "英文和中文列出相同的素数范围、余数定义、严格开区间、实数权重及渐近式。Lean 的范围、筛选、有限和与自然数尾滤子分别实现这些内容。",
+          "definitions": "对每个正整数 n 和素数 p，先求自然数 n % p，再转成实数与实数 p/2 比较。余数自动小于 p。每项为实数 1/p。",
+          "hypotheses": "p 必须为不超过 n 的素数，余数在开上半区。目标没有附加等分布假设，对 n 的要求是沿整数尾部趋于无穷。",
+          "reviewer": "site-review-ZB1fHBskeIps2Avfe9bida0_mMTyn7j1bVtlxkpsZOc",
+          "scope": "式（7）是对整除中心二项式系数的素数倒数和给下界，Mertens 估计覆盖未经余数筛选的全体素数。Zeraoulia 的条件估计覆盖同一筛选和，但依赖额外假设。",
+          "source_statement": "1975 年印本第 90 页，式（7）后由 conjecture 一句引出的无编号带星号公式及其余数说明。公式要求素数倒数和等于半加趋零项乘双重自然对数。 https://mathweb.ucsd.edu/~ronspubs/75_03_prime_factors.pdf#page=8"
+        },
+        "dependencies": "目标文本只导入 Mathlib，使用有限和、素性、自然数余数、自然对数和渐近等价。固定 Formal Conjectures 的猜想声明以 sorry 占位。题仓解答依据正式 CI 和配套产物验收。",
+        "domains": "n 和 p 取自然数，p 受素性及 p ≤ n 约束。余数在自然数中计算，区间比较、倒数、有限和和对数在实数中解释。",
+        "evidence": {
+          "audit_sha256": "3e3aa3fa818c3071be412074cac1f36bb47786afcc38c25b097c6b2deeed734d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "71a063b3dd12ead678ea1d70fb6a0698f41f9b01005b03555c63219577a98760"
+        },
+        "nonvacuity": "n ≥ 3 时归一化分母正且趋于无穷。n = 3k + 2 且 k ≥ 1 时 p = 3 入选。若否定渐近式，某个固定正误差必须在任意阈值后仍可达到或超出。",
+        "preparer": "site-publication-1b2784e94f2d768368ce3f25b89f2ff27ce5c214",
+        "reviewer": "site-review-ZB1fHBskeIps2Avfe9bida0_mMTyn7j1bVtlxkpsZOc",
+        "source_sha256": "0a328dcbdde2a364c67201ff0af9d015de8a00a2c9746669337ce98b18f34013",
+        "target_digest": "d5e3b5dbdf21924dc183aec968a7d960165852b7a2c22a5dd88320eb8eaae9a4"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham",
+          "Imre Z. Ruzsa",
+          "Ernst G. Straus"
+        ],
+        "locator": "Printed p. 90, unnumbered starred sum immediately after equation (7) and the following sentence defining the remainder.",
+        "path": "README.md",
+        "prior_credit": "Erdős, Graham, Ruzsa and Straus stated this conjecture in their 1975 paper. Thomas F. Bloom catalogues it as Erdős Problem 726. The Formal Conjectures authors supplied the Lean statement used as the baseline for this target.",
+        "revision": "1b2784e94f2d768368ce3f25b89f2ff27ce5c214",
+        "sha256": "0a328dcbdde2a364c67201ff0af9d015de8a00a2c9746669337ce98b18f34013"
+      },
+      "state": "ready",
+      "target_digest": "d5e3b5dbdf21924dc183aec968a7d960165852b7a2c22a5dd88320eb8eaae9a4"
     }
   }
 }
